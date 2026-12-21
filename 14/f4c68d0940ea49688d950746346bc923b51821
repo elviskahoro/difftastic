@@ -1,0 +1,32 @@
+Cargo.lock
+  h_2de9cc37cded86 268,1220-1229
+Cargo.toml
+  h_2de9cc37cded86 113
+manual/src/languages_supported.md
+  h_2de9cc37cded86 40
+sample_files/compare.expected
+  h_2de9cc37cded86 163-165
+sample_files/mojo_1.mojo
+  h_2de9cc37cded86 1-17
+sample_files/mojo_2.mojo
+  h_2de9cc37cded86 1-19
+src/parse/guess_language.rs
+  h_2de9cc37cded86 57,156,353,552,600,647-652
+src/parse/tree_sitter_parser.rs
+  h_2de9cc37cded86 798-825
+tests/cli.rs
+  h_2de9cc37cded86 170-185
+vendored_parsers/highlights/mojo.scm
+  h_2de9cc37cded86 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14f4c68d0940ea49688d950746346bc923b51821",
+  "prompts": {},
+  "humans": {
+    "h_2de9cc37cded86": {
+      "author": "elvis kahoro <github@elvis.ai>"
+    }
+  }
+}
