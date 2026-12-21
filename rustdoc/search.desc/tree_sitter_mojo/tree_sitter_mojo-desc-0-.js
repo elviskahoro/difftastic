@@ -1,0 +1,1 @@
+searchState.loadedDescShard("tree_sitter_mojo", 0, "This crate provides Mojo language support for the …\nThe tree-sitter <code>LanguageFn</code> for this grammar.\nThe content of the <code>node-types.json</code> file for this grammar.\nThe tagging query for this grammar: what counts as a …")
