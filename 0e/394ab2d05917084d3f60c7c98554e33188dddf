@@ -1,0 +1,14 @@
+.rwx/build.yml
+  h_2de9cc37cded86 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0e394ab2d05917084d3f60c7c98554e33188dddf",
+  "prompts": {},
+  "humans": {
+    "h_2de9cc37cded86": {
+      "author": "elvis kahoro <github@elvis.ai>"
+    }
+  }
+}
