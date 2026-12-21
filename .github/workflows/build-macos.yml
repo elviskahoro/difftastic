@@ -1,0 +1,33 @@
+name: Build macOS difft
+
+# Manual only: builds a downloadable macOS arm64 difft tarball
+# (with Mojo + KSON support) without needing a local Rust build.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Smoke-test Mojo and KSON
+        run: |
+          target/release/difft --version
+          target/release/difft --color=never sample_files/mojo_1.mojo sample_files/mojo_2.mojo | head -1 | grep -q -- "--- Mojo"
+          target/release/difft --color=never sample_files/kson_1.kson sample_files/kson_2.kson | head -1 | grep -q -- "--- KSON"
+
+      - name: Package tarball
+        run: |
+          mkdir -p dist
+          cp target/release/difft dist/difft
+          tar -czf dist/difft-0.73.0-macos-arm64.tar.gz -C dist difft
+          shasum -a 256 dist/difft-0.73.0-macos-arm64.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: difft-0.73.0-macos-arm64
+          path: dist/difft-0.73.0-macos-arm64.tar.gz
