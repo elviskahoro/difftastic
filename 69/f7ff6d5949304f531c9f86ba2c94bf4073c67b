@@ -1,0 +1,14 @@
+.github/workflows/build-macos.yml
+  h_2de9cc37cded86 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69f7ff6d5949304f531c9f86ba2c94bf4073c67b",
+  "prompts": {},
+  "humans": {
+    "h_2de9cc37cded86": {
+      "author": "elvis kahoro <github@elvis.ai>"
+    }
+  }
+}
