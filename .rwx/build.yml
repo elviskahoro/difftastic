@@ -1,0 +1,58 @@
+# Build a downloadable macOS arm64 difft binary (with Mojo + KSON support)
+# on RWX — no local cargo needed.
+#
+#   rwx run .rwx/build.yml --wait
+#   rwx artifacts   # download difft-0.73.0-macos-arm64.tar.gz from the run
+#
+# Requires macOS tasks (private preview): if the run fails with
+# "Failed to request macOS host (status 404)", the organization needs
+# RWX support to enable the preview — see https://www.rwx.com/docs/macos
+
+on:
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+
+base:
+  image: ubuntu:24.04
+  config: rwx/base 1.2.4
+
+tasks:
+  - key: code
+    call: git/clone 2.5.0
+    with:
+      repository: https://github.com/elviskahoro/difftastic.git
+      ref: ${{ init.commit-sha }}
+      github-token: ${{ vaults.default.secrets.GITHUB_TOKEN }}
+
+  - key: build-macos
+    use: code
+    macos:
+      version: 15
+      cpu: 8
+      memory: 14GB
+    timeout: 30m
+    run: |
+      set -euo pipefail
+      uname -m
+      sw_vers
+      if ! command -v cargo >/dev/null 2>&1; then
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+        export PATH="$HOME/.cargo/bin:$PATH"
+      fi
+      # rust-toolchain.toml pins the exact channel; rustup fetches it here.
+      cargo build --release --locked
+      BIN=target/release/difft
+      "$BIN" --version
+      # Smoke-test both fork languages.
+      "$BIN" --color=never sample_files/mojo_1.mojo sample_files/mojo_2.mojo | head -1 | grep -q -- "--- Mojo"
+      "$BIN" --color=never sample_files/kson_1.kson sample_files/kson_2.kson | head -1 | grep -q -- "--- KSON"
+      mkdir -p dist
+      cp "$BIN" dist/difft
+      tar -czf dist/difft-0.73.0-macos-arm64.tar.gz -C dist difft
+      shasum -a 256 dist/difft-0.73.0-macos-arm64.tar.gz
+      ls -lh dist/
+    outputs:
+      artifacts:
+        - key: difft-macos-arm64
+          path: dist/difft-0.73.0-macos-arm64.tar.gz
