@@ -1,0 +1,66 @@
+build.rs
+  h_2de9cc37cded86 55-59
+manual/src/languages_supported.md
+  h_2de9cc37cded86 69
+sample_files/compare.expected
+  h_2de9cc37cded86 142-144
+sample_files/kson_1.kson
+  h_2de9cc37cded86 1-17
+sample_files/kson_2.kson
+  h_2de9cc37cded86 1-17
+src/parse/guess_language.rs
+  h_2de9cc37cded86 54,153,330,549
+src/parse/tree_sitter_parser.rs
+  h_2de9cc37cded86 90,747-769
+vendored_parsers/highlights/kson.scm
+  h_2de9cc37cded86 1-19
+vendored_parsers/tree-sitter-kson-src
+  h_2de9cc37cded86 1
+vendored_parsers/tree-sitter-kson/.gitignore
+  h_2de9cc37cded86 1-4
+vendored_parsers/tree-sitter-kson/LICENSE
+  h_2de9cc37cded86 1-201
+vendored_parsers/tree-sitter-kson/README.md
+  h_2de9cc37cded86 1-51
+vendored_parsers/tree-sitter-kson/grammar.js
+  h_2de9cc37cded86 1-226
+vendored_parsers/tree-sitter-kson/package.json
+  h_2de9cc37cded86 1-20
+vendored_parsers/tree-sitter-kson/src/grammar.json
+  h_2de9cc37cded86 1-600
+vendored_parsers/tree-sitter-kson/src/node-types.json
+  h_2de9cc37cded86 1-526
+vendored_parsers/tree-sitter-kson/src/parser.c
+  h_2de9cc37cded86 1-13920
+vendored_parsers/tree-sitter-kson/src/tree_sitter/alloc.h
+  h_2de9cc37cded86 1-54
+vendored_parsers/tree-sitter-kson/src/tree_sitter/array.h
+  h_2de9cc37cded86 1-336
+vendored_parsers/tree-sitter-kson/src/tree_sitter/parser.h
+  h_2de9cc37cded86 1-286
+vendored_parsers/tree-sitter-kson/test/corpus/json.txt
+  h_2de9cc37cded86 1-385
+vendored_parsers/tree-sitter-kson/test/corpus/kson.txt
+  h_2de9cc37cded86 1-898
+vendored_parsers/tree-sitter-kson/test/fixtures/compact.kson
+  h_2de9cc37cded86 1-6
+vendored_parsers/tree-sitter-kson/test/fixtures/delimited.kson
+  h_2de9cc37cded86 1-11
+vendored_parsers/tree-sitter-kson/test/fixtures/embeds.kson
+  h_2de9cc37cded86 1-20
+vendored_parsers/tree-sitter-kson/test/fixtures/json_compat.kson
+  h_2de9cc37cded86 1
+vendored_parsers/tree-sitter-kson/test/fixtures/readme_plain.kson
+  h_2de9cc37cded86 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e2e601dd4a1e3b2d5341d3acfd686f533bffaf4d",
+  "prompts": {},
+  "humans": {
+    "h_2de9cc37cded86": {
+      "author": "elvis kahoro <github@elvis.ai>"
+    }
+  }
+}
